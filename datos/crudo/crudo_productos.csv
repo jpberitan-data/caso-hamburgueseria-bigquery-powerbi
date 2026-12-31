@@ -1,0 +1,15 @@
+cod_producto,producto,tipo,envase_para_llevar
+COM-01,Combo doble cheddar,Combo,34
+HAM-01,Clásica,Hamburguesa,18
+HAM-02,Con cheddar,Hamburguesa,18
+HAM-03,Doble cheddar,Hamburguesa,18
+HAM-04,Panceta y huevo,Hamburguesa,18
+HAM-05,Cebolla caramelizada,Hamburguesa,18
+HAM-06,De garbanzos,Hamburguesa,18
+ACO-01,Papas chicas,Acompañamiento,8
+ACO-02,Papas grandes,Acompañamiento,10
+ACO-03,Papas con cheddar y panceta,Acompañamiento,12
+BEB-01,Refresco 500 ml,Bebida,0
+BEB-02,Cerveza 480 ml,Bebida,0
+BEB-03,Agua,Bebida,0
+BEB-04,Limonada,Bebida,0

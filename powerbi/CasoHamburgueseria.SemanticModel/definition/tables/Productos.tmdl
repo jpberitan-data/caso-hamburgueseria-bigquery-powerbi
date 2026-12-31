@@ -1,0 +1,43 @@
+table Productos
+	lineageTag: 742f643e-412b-57ac-86e3-bbab1cd72bb7
+
+	column 'cod_producto'
+		dataType: string
+		isHidden
+		lineageTag: 5dfcc865-afc5-5a76-bf85-83399e6b6188
+		summarizeBy: none
+		sourceColumn: cod_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'producto'
+		dataType: string
+		lineageTag: 99c22b07-1f9f-5f4e-9f70-8d0ba9b8a8f2
+		summarizeBy: none
+		sourceColumn: producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'tipo'
+		dataType: string
+		lineageTag: cbd03c8d-c7aa-5dc8-8658-774644cc1fe0
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Productos = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "hamburgueseria", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "productos", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"cod_producto", "producto", "tipo"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"cod_producto", type text}, {"producto", type text}, {"tipo", type text}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

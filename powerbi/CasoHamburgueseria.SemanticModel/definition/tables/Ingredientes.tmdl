@@ -1,0 +1,71 @@
+table Ingredientes
+	lineageTag: 26a365e4-8413-57d6-aac8-c2d8617e509c
+
+	column 'mes'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 0a647568-585f-5148-b206-e82253e21098
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'insumo'
+		dataType: string
+		lineageTag: c0b38091-c131-5765-8f10-fa96d3ad3b3f
+		summarizeBy: none
+		sourceColumn: insumo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'origen_precio'
+		dataType: string
+		lineageTag: c8cae399-cfb2-5651-8297-762aa86639b7
+		summarizeBy: none
+		sourceColumn: origen_precio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'precio_presentacion'
+		dataType: double
+		isHidden
+		lineageTag: 5624cebf-d8ab-5488-b460-8da947c277f9
+		summarizeBy: none
+		sourceColumn: precio_presentacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'indice'
+		dataType: double
+		isHidden
+		lineageTag: 100a859d-e540-5940-abde-0af9df5f1f41
+		summarizeBy: none
+		sourceColumn: indice
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'en_la_clasica'
+		dataType: double
+		isHidden
+		lineageTag: 67834982-0d9b-5079-964e-3b1248f83f4d
+		summarizeBy: none
+		sourceColumn: en_la_clasica
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ingredientes = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "hamburgueseria", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "precios_por_mes", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"mes", "insumo", "origen_precio", "precio_presentacion", "indice", "en_la_clasica"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"mes", type date}, {"insumo", type text}, {"origen_precio", type text}, {"precio_presentacion", type number}, {"indice", type number}, {"en_la_clasica", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

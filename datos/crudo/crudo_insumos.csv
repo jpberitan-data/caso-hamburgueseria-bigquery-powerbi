@@ -1,0 +1,17 @@
+cod_insumo,insumo,presentacion,rinde,unidad,origen_precio
+CAR,Carne picada,1 kg,1000,g,Real: Defensa del Consumidor
+PAP,Papa blanca,1 kg,820,g pelados,Real: Defensa del Consumidor
+LEC,Lechuga crespa,1 planta,12,porción,Real: Defensa del Consumidor
+TOM,Tomate,1 kg,1000,g,Real: Defensa del Consumidor
+MAY,Mayonesa,500 g,500,g,Real: Defensa del Consumidor
+HUE,Huevo,1/2 docena,6,unidad,Real: Defensa del Consumidor
+ACE,Aceite de girasol,900 cc,900,cc,Real: Defensa del Consumidor
+CER,Cerveza,botella de 960 ml,960,ml,Real: Defensa del Consumidor
+REF,Refresco cola,"botella de 1,5 L",1500,ml,Real: Defensa del Consumidor
+PAN,Pan de hamburguesa,bolsa de 12,12,unidad,Inventado
+CHE,Cheddar en fetas,1 kg,50,feta,Inventado
+PAC,Panceta,1 kg,1000,g,Inventado
+CEB,Cebolla,1 kg,1000,g,Inventado
+GAR,Medallón de garbanzos,caja de 10,10,unidad,Inventado
+AGU,Agua sin gas,pack de 12,12,unidad,Inventado
+LIM,Limón y azúcar,porción,1,porción,Inventado

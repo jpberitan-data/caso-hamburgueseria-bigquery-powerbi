@@ -1,0 +1,100 @@
+table Meses
+	lineageTag: b60ee52f-fa53-5312-8968-dac94918952c
+
+	column 'mes'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 648eb55e-a49f-5322-aa5f-b885eb371b4d
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'pedidos'
+		dataType: int64
+		isHidden
+		lineageTag: 7325ec04-ae10-5212-be14-c75240cea9c0
+		summarizeBy: none
+		sourceColumn: pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dias_abiertos'
+		dataType: int64
+		isHidden
+		lineageTag: d9b50339-1039-5b9f-8ad3-3f29f71c1e20
+		summarizeBy: none
+		sourceColumn: dias_abiertos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'venta'
+		dataType: double
+		isHidden
+		lineageTag: a41d6622-a43b-53f5-9f23-190634ce8cbb
+		summarizeBy: none
+		sourceColumn: venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'queda'
+		dataType: double
+		isHidden
+		lineageTag: fa2c7257-896a-5e75-8b91-aeed4fb9c2c2
+		summarizeBy: none
+		sourceColumn: queda
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'gastos_fijos'
+		dataType: double
+		isHidden
+		lineageTag: 4349bdc2-8d5f-5470-92b2-30cd2a3e9866
+		summarizeBy: none
+		sourceColumn: gastos_fijos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'resultado'
+		dataType: double
+		isHidden
+		lineageTag: 0d4f21d6-c3a0-529d-8dfd-5f908a07456d
+		summarizeBy: none
+		sourceColumn: resultado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dia_que_cubre'
+		dataType: int64
+		isHidden
+		lineageTag: 66bd6148-6267-5160-a986-9608431fe42d
+		summarizeBy: none
+		sourceColumn: dia_que_cubre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'pedidos_para_empatar'
+		dataType: int64
+		isHidden
+		lineageTag: 64d0ebed-4540-5b70-aef9-3ed5b9df3866
+		summarizeBy: none
+		sourceColumn: pedidos_para_empatar
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Meses = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "hamburgueseria", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "meses", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"mes", "pedidos", "dias_abiertos", "venta", "queda", "gastos_fijos", "resultado", "dia_que_cubre", "pedidos_para_empatar"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"mes", type date}, {"pedidos", Int64.Type}, {"dias_abiertos", Int64.Type}, {"venta", type number}, {"queda", type number}, {"gastos_fijos", type number}, {"resultado", type number}, {"dia_que_cubre", Int64.Type}, {"pedidos_para_empatar", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

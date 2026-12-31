@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CasoHamburgueseria"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "273094e6-8837-52ac-8288-cb4bfee4478f"
+  }
+}

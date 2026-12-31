@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "d36a36c25ffe288126d4",
+  "displayName": "Los días",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fondo-dias.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fondo-dias.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "dfa978e46a1a5428ddc6",
+      "target": "15814fa50e59afc80ca4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dfa978e46a1a5428ddc6",
+      "target": "766cd66bce595444c89b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7ba6899a5040f358c56e",
+      "target": "dfa978e46a1a5428ddc6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7ba6899a5040f358c56e",
+      "target": "e01337e40ca66d7bf0b1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7ba6899a5040f358c56e",
+      "target": "15814fa50e59afc80ca4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7ba6899a5040f358c56e",
+      "target": "766cd66bce595444c89b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "15814fa50e59afc80ca4",
+      "target": "dfa978e46a1a5428ddc6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "15814fa50e59afc80ca4",
+      "target": "e01337e40ca66d7bf0b1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "15814fa50e59afc80ca4",
+      "target": "7ba6899a5040f358c56e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "15814fa50e59afc80ca4",
+      "target": "766cd66bce595444c89b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "766cd66bce595444c89b",
+      "target": "dfa978e46a1a5428ddc6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "766cd66bce595444c89b",
+      "target": "e01337e40ca66d7bf0b1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "766cd66bce595444c89b",
+      "target": "7ba6899a5040f358c56e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "766cd66bce595444c89b",
+      "target": "15814fa50e59afc80ca4",
+      "type": "NoFilter"
+    }
+  ]
+}

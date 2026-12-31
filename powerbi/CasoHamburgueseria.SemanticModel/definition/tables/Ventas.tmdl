@@ -1,0 +1,124 @@
+table Ventas
+	lineageTag: 01ea13b1-7780-504a-bd73-818b2e7f3f76
+
+	column 'nro_pedido'
+		dataType: int64
+		isHidden
+		lineageTag: fda3a339-d76a-53ab-952f-2dc80b597eb3
+		summarizeBy: none
+		sourceColumn: nro_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 296edd53-857a-5e27-9975-9eaea460acd5
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'hora'
+		dataType: int64
+		lineageTag: 702c5d7c-cbac-5726-a76c-55e3c45b70c8
+		summarizeBy: none
+		sourceColumn: hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'canal'
+		dataType: string
+		lineageTag: 9ddccbaa-861d-565a-ba41-a64108d8c497
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cod_producto'
+		dataType: string
+		isHidden
+		lineageTag: 5a2c4c17-e134-576b-92a5-c8ba99338e2b
+		summarizeBy: none
+		sourceColumn: cod_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cantidad'
+		dataType: int64
+		isHidden
+		lineageTag: 34555295-9e2a-578a-9ce5-0c4f51add930
+		summarizeBy: none
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'venta'
+		dataType: double
+		isHidden
+		lineageTag: ca0fc29f-542e-5ee4-8f95-9d7e62f50178
+		summarizeBy: none
+		sourceColumn: venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ingredientes'
+		dataType: double
+		isHidden
+		lineageTag: 34402946-697e-5882-a918-21954c8473a6
+		summarizeBy: none
+		sourceColumn: ingredientes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'comision'
+		dataType: double
+		isHidden
+		lineageTag: cff4316d-ae81-5b94-bee2-f265fdcf267c
+		summarizeBy: none
+		sourceColumn: comision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'envase'
+		dataType: double
+		isHidden
+		lineageTag: 66dc5ae8-0f77-5f8f-88e5-83ed6a0a02f7
+		summarizeBy: none
+		sourceColumn: envase
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'queda'
+		dataType: double
+		isHidden
+		lineageTag: dd3dad84-5cd5-5e4c-b174-8c47b7b706cd
+		summarizeBy: none
+		sourceColumn: queda
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'semestre'
+		dataType: string
+		lineageTag: a46f0388-cd54-51e1-adb8-0d5fa7f94e1a
+		summarizeBy: none
+		sourceColumn: semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ventas = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "hamburgueseria", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "ventas", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"nro_pedido", "fecha", "hora", "canal", "cod_producto", "cantidad", "venta", "ingredientes", "comision", "envase", "queda", "semestre"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"nro_pedido", Int64.Type}, {"fecha", type date}, {"hora", Int64.Type}, {"canal", type text}, {"cod_producto", type text}, {"cantidad", Int64.Type}, {"venta", type number}, {"ingredientes", type number}, {"comision", type number}, {"envase", type number}, {"queda", type number}, {"semestre", type text}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

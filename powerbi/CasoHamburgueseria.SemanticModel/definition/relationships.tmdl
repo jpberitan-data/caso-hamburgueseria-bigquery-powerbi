@@ -1,0 +1,20 @@
+relationship cb9cdacc-9b15-5387-9c54-0d2b8de323e2
+	fromColumn: Ventas.fecha
+	toColumn: Calendario.Date
+
+relationship c6b63b27-55c7-5437-b871-da4345b731c3
+	fromColumn: Ventas.cod_producto
+	toColumn: Productos.cod_producto
+
+relationship b39505dc-b2f8-540d-91c7-e143a78d7f18
+	fromColumn: Dias.fecha
+	toColumn: Calendario.Date
+
+relationship 2ba2386f-2f5d-56c3-94a2-cc0c060e4bb2
+	fromColumn: Meses.mes
+	toColumn: Calendario.Date
+
+relationship 7683a120-8d76-5e70-b5e7-776b3b03157b
+	fromColumn: Ingredientes.mes
+	toColumn: Calendario.Date
+

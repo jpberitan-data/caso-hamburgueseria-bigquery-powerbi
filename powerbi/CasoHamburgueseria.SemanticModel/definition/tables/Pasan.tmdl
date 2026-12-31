@@ -1,0 +1,27 @@
+table Pasan
+	lineageTag: f3d70579-2781-5cd1-8a3a-9d875e6bb6d9
+
+	column 'Pasan a retiro'
+		dataType: string
+		lineageTag: 55bff71b-3a2f-582c-b8e6-7a3d1dcac27c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Pasan a retiro]
+		sortByColumn: 'Valor'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor'
+		dataType: int64
+		isHidden
+		lineageTag: dbee44b5-5e85-5652-a54c-ea82b799a07d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Valor]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pasan = calculated
+		mode: import
+		source = DATATABLE ( "Pasan a retiro", STRING, "Valor", INTEGER, { { "0 de cada 100", 0 }, { "10 de cada 100", 10 }, { "20 de cada 100", 20 }, { "30 de cada 100", 30 }, { "40 de cada 100", 40 }, { "50 de cada 100", 50 } } )
+

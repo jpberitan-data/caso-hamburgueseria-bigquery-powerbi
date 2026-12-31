@@ -1,0 +1,320 @@
+table Medidas
+	lineageTag: f6194858-f6dc-58fb-8b15-dee2c4021744
+
+	/// Lo que pagaron los clientes, con impuestos incluidos.
+	measure 'Venta' = SUM ( Ventas[venta] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: bfa3cc7e-d001-582e-b35c-286f669eef4b
+
+	/// La receta de cada producto por el precio de cada ingrediente ese mes.
+	measure 'Lo que cuestan los ingredientes' = SUM ( Ventas[ingredientes] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: fc986d9a-88cf-5d47-90c9-7be506896fde
+
+	/// 25% de la venta por app. Es un supuesto del caso.
+	measure 'Comisión de la app' = SUM ( Ventas[comision] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: aebb5ad5-e49e-5034-9859-a0442d5e4431
+
+	measure 'Envases' = SUM ( Ventas[envase] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: 3b30fabf-2be5-5057-b5dc-c9489de246e0
+
+	/// Venta menos ingredientes, comisión y envases. De acá salen el alquiler, los sueldos y los servicios.
+	measure 'Queda' = SUM ( Ventas[queda] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: 4fd3cf22-94aa-55d8-b930-23e94d0540a8
+
+	measure 'Unidades' = SUM ( Ventas[cantidad] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 222a64bd-ea1f-5251-b05a-a180df1949c4
+
+	measure 'Pedidos' = DISTINCTCOUNT ( Ventas[nro_pedido] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 1ff22ef8-0eb1-5297-9823-c7fd5e80396b
+
+	measure 'De cada $ 100 quedan' = 100 * DIVIDE ( [Queda], [Venta] )
+		formatString: \$ #,0.0
+		displayFolder: Base
+		lineageTag: da594cac-f3f6-5cc8-9b06-613a0929b6e3
+
+	measure 'Deja cada una' = DIVIDE ( [Queda], [Unidades] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: 397ad546-ab3f-5b38-8ea7-a5736255f67e
+
+	/// Precio medio de los 12 meses.
+	measure 'Se vende a' = DIVIDE ( [Venta], [Unidades] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: 52195b2c-a7b3-5c66-8407-b9b83cc02baf
+
+	measure 'Deja cada pedido' = DIVIDE ( [Queda], [Pedidos] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Base
+		lineageTag: 17650131-1b9e-53c3-bba9-3ebdd36f3601
+
+	/// Parte de los pedidos que entra por la app.
+	measure 'Pedidos por app' = IF ( NOT ISBLANK ( [Pedidos] ), DIVIDE ( COALESCE ( CALCULATE ( [Pedidos], KEEPFILTERS ( Ventas[canal] = "App de delivery" ) ), 0 ), [Pedidos] ) )
+		formatString: 0%
+		displayFolder: Base
+		lineageTag: 1cf54603-14ad-508e-b642-9865dca0247c
+
+	measure 'Venta, dic a may' = CALCULATE ( [Venta], KEEPFILTERS ( Ventas[semestre] = "Diciembre a mayo" ) )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Comparación
+		lineageTag: 269ba5ef-3bf2-5570-a8ee-ecff6d577400
+
+	measure 'Venta, jun a nov' = CALCULATE ( [Venta], KEEPFILTERS ( Ventas[semestre] = "Junio a noviembre" ) )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Comparación
+		lineageTag: 221141bf-9505-5d0a-9c01-cffcb49c490a
+
+	measure 'Texto venta' = IF ( ISBLANK ( [Venta, jun a nov] ) || ISBLANK ( [Venta, dic a may] ), "sin datos para comparar", FORMAT ( DIVIDE ( [Venta, jun a nov] - [Venta, dic a may], [Venta, dic a may] ), "+0.0%;-0.0%;0.0%", "es-ES" ) & " contra dic a may" )
+		displayFolder: Formato
+		lineageTag: e2d29fd7-4b43-5548-ba74-ea876798163c
+
+	measure 'Color venta' = IF ( [Venta, jun a nov] < [Venta, dic a may], "#A63A2B", "#1B6B45" )
+		displayFolder: Formato
+		lineageTag: d99278c0-79e7-5deb-94b4-622ecea846f0
+
+	measure 'Queda, dic a may' = CALCULATE ( [Queda], KEEPFILTERS ( Ventas[semestre] = "Diciembre a mayo" ) )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Comparación
+		lineageTag: 2f40c6c4-5f61-5a04-81c8-4f8b74fd978f
+
+	measure 'Queda, jun a nov' = CALCULATE ( [Queda], KEEPFILTERS ( Ventas[semestre] = "Junio a noviembre" ) )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Comparación
+		lineageTag: a17e2d1f-637a-5b09-864a-d0935bbd3fb9
+
+	measure 'Texto queda' = IF ( ISBLANK ( [Queda, jun a nov] ) || ISBLANK ( [Queda, dic a may] ), "sin datos para comparar", FORMAT ( DIVIDE ( [Queda, jun a nov] - [Queda, dic a may], [Queda, dic a may] ), "+0.0%;-0.0%;0.0%", "es-ES" ) & " contra dic a may" )
+		displayFolder: Formato
+		lineageTag: 0f65e077-5f84-5865-bdef-e8b25a85c8e4
+
+	measure 'Color queda' = IF ( [Queda, jun a nov] < [Queda, dic a may], "#A63A2B", "#1B6B45" )
+		displayFolder: Formato
+		lineageTag: da85c3ab-fb24-5805-bf47-ff42cf2acf98
+
+	measure 'De cada $ 100 quedan, dic a may' = CALCULATE ( [De cada $ 100 quedan], KEEPFILTERS ( Ventas[semestre] = "Diciembre a mayo" ) )
+		formatString: \$ #,0.0
+		displayFolder: Comparación
+		lineageTag: 79fa5172-db6d-572f-93cf-517beb7dc939
+
+	measure 'De cada $ 100 quedan, jun a nov' = CALCULATE ( [De cada $ 100 quedan], KEEPFILTERS ( Ventas[semestre] = "Junio a noviembre" ) )
+		formatString: \$ #,0.0
+		displayFolder: Comparación
+		lineageTag: 94adb361-f6a7-50a9-9aa9-dd97a174e15e
+
+	measure 'Texto cien' = IF ( ISBLANK ( [De cada $ 100 quedan, dic a may] ), "sin datos para comparar", "antes " & FORMAT ( [De cada $ 100 quedan, dic a may], "$ 0.0;-$ 0.0;$ 0.0", "es-ES" ) )
+		displayFolder: Formato
+		lineageTag: 0d05f133-7518-52e1-b6dd-43ec0ee7d349
+
+	measure 'Color cien' = IF ( [De cada $ 100 quedan, jun a nov] < [De cada $ 100 quedan, dic a may], "#A63A2B", "#1B6B45" )
+		displayFolder: Formato
+		lineageTag: 8873ca06-fab9-559a-b2d7-1734cbe0f321
+
+	measure 'Pedidos por app, dic a may' = CALCULATE ( [Pedidos por app], KEEPFILTERS ( Ventas[semestre] = "Diciembre a mayo" ) )
+		formatString: 0%
+		displayFolder: Comparación
+		lineageTag: 64c5978d-d03a-596d-827e-c60d8df0f771
+
+	measure 'Pedidos por app, jun a nov' = CALCULATE ( [Pedidos por app], KEEPFILTERS ( Ventas[semestre] = "Junio a noviembre" ) )
+		formatString: 0%
+		displayFolder: Comparación
+		lineageTag: 34eb6414-a04c-5d2d-88e3-cb961bb65503
+
+	measure 'Texto app' = IF ( ISBLANK ( [Pedidos por app, dic a may] ), "sin datos para comparar", "antes " & FORMAT ( [Pedidos por app, dic a may], "0%", "es-ES" ) )
+		displayFolder: Formato
+		lineageTag: d6c11c6e-260c-502b-8915-cf8fd92c2eb1
+
+	measure 'Color app' = "#4F5E55"
+		displayFolder: Formato
+		lineageTag: 6ce48023-7abf-5b1c-87e0-328439eb366a
+
+	/// Noviembre de 2026: un solo mes, con el mismo precio y el mismo costo en todos los canales.
+	measure 'En el salón' = CALCULATE ( [Deja cada una], KEEPFILTERS ( Ventas[canal] = "Salón" ), KEEPFILTERS ( Calendario[AñoMesNum] = 202611 ) )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Canales
+		lineageTag: 21cbe17d-7687-501a-a6c6-0c1d98b674f6
+
+	/// Noviembre de 2026.
+	measure 'En la app' = CALCULATE ( [Deja cada una], KEEPFILTERS ( Ventas[canal] = "App de delivery" ), KEEPFILTERS ( Calendario[AñoMesNum] = 202611 ) )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Canales
+		lineageTag: 3b8e94c7-afa7-5992-b24b-0464ce6b66d9
+
+	measure 'Se va en la app' = [En el salón] - [En la app]
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Canales
+		lineageTag: 8f00e8e3-1fff-52fb-9c42-74331dc34399
+
+	/// Junio a noviembre de 2026.
+	measure 'Un pedido de salón deja' = CALCULATE ( [Deja cada pedido], KEEPFILTERS ( Ventas[canal] = "Salón" ), KEEPFILTERS ( Ventas[semestre] = "Junio a noviembre" ) )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Canales
+		lineageTag: 315ff48e-9553-5025-846b-236b253af2e4
+
+	/// Junio a noviembre de 2026.
+	measure 'Un pedido de retiro deja' = CALCULATE ( [Deja cada pedido], KEEPFILTERS ( Ventas[canal] = "Retiro" ), KEEPFILTERS ( Ventas[semestre] = "Junio a noviembre" ) )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Canales
+		lineageTag: 1dbcbc00-8b57-5ba4-a7d9-1a9405b3f996
+
+	/// Junio a noviembre de 2026.
+	measure 'Un pedido de app deja' = CALCULATE ( [Deja cada pedido], KEEPFILTERS ( Ventas[canal] = "App de delivery" ), KEEPFILTERS ( Ventas[semestre] = "Junio a noviembre" ) )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Canales
+		lineageTag: 38c26d8e-769f-5b53-b3fe-1526b0280ce6
+
+	/// Comisión que se deja de pagar por mes si esa parte de los pedidos de app pasa a retiro. Promedio de junio a noviembre.
+	measure 'Más por mes' =
+			VAR Parte = SELECTEDVALUE ( Pasan[Valor], 20 ) / 100
+			RETURN
+			    Parte * DIVIDE ( CALCULATE ( [Comisión de la app], Ventas[semestre] = "Junio a noviembre" ), 6 )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Canales
+		lineageTag: c8f63f88-712a-514e-9f1c-18c9d34aa555
+
+	/// Lo que queda después de los gastos fijos, promedio de junio a noviembre.
+	measure 'Resultado por mes hoy' = DIVIDE ( CALCULATE ( SUM ( Meses[resultado] ), Meses[mes] >= DATE ( 2026, 6, 1 ) ), 6 )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Canales
+		lineageTag: 7ed31c2d-5a77-54bf-a113-5b5eb7d542b7
+
+	measure 'Texto más por mes' = "hoy quedan " & FORMAT ( [Resultado por mes hoy], "$ #,0;-$ #,0;$ 0", "es-ES" ) & " después de los gastos fijos"
+		displayFolder: Formato
+		lineageTag: dfb936fc-6242-5b9b-85bc-289545acb78e
+
+	/// Lo que va quedando desde el día 1. Solo con un mes elegido.
+	measure 'Acumulado' = IF ( HASONEVALUE ( Calendario[AñoMesNum] ), SUM ( Dias[acumulado] ) )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Días
+		lineageTag: c80432fa-e435-54bf-875f-280fa0bd6b70
+
+	/// Alquiler, sueldos y aportes, luz, gas, agua y otros.
+	measure 'Gastos fijos del mes' = MAX ( Dias[gastos_fijos] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Días
+		lineageTag: 5f8b6303-5820-5202-bea1-a3e45a5c4bbe
+
+	/// Lo que queda después de pagar los gastos fijos.
+	measure 'Resultado' = SUM ( Meses[resultado] )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Días
+		lineageTag: 70177c4c-e5aa-5921-844b-0ea1eb95a60a
+
+	/// Vacío: ese mes no llegó a cubrir los gastos.
+	measure 'Se cubre el día' = IF ( HASONEVALUE ( Meses[mes] ), MAX ( Meses[dia_que_cubre] ) )
+		formatString: #,0
+		displayFolder: Días
+		lineageTag: 00bf07dc-957b-5560-86f2-b70c6ec78b1b
+
+	measure 'Pedidos del mes' = SUM ( Meses[pedidos] )
+		formatString: #,0
+		displayFolder: Días
+		lineageTag: e0a2677b-70eb-53ea-9f3e-7ccc07b38881
+
+	/// Pedidos para pagar los gastos fijos del mes.
+	measure 'Hacían falta' = IF ( HASONEVALUE ( Meses[mes] ), MAX ( Meses[pedidos_para_empatar] ) )
+		formatString: #,0
+		displayFolder: Días
+		lineageTag: 1f767b6c-fe1b-5373-b5aa-c8b51462c430
+
+	/// Promedio sobre los días abiertos.
+	measure 'Pedidos por hora' = DIVIDE ( [Pedidos], CALCULATE ( DISTINCTCOUNT ( Ventas[fecha] ), REMOVEFILTERS ( Ventas[hora] ) ) )
+		formatString: #,0.0
+		displayFolder: Días
+		lineageTag: f9e33977-4525-5910-aed6-215114826735
+
+	measure 'Fondo de hora' =
+			VAR V = [Pedidos por hora]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( V ), BLANK (), V >= 11, "#0F3828", V >= 8, "#1D5A41", V >= 5, "#C7AB6E", V >= 3, "#E3D5BA", "#FFFAF4" )
+		displayFolder: Formato
+		lineageTag: b45d3da6-ec45-5ab0-bb65-8f72138750d6
+
+	measure 'Letra de hora' = IF ( [Pedidos por hora] >= 8, "#FFFAF4", "#042315" )
+		displayFolder: Formato
+		lineageTag: e31018a2-52e4-5e34-a4db-9e97c44a9baf
+
+	measure 'Precio, dic 25 = 100' = AVERAGE ( Ingredientes[indice] )
+		formatString: #,0
+		displayFolder: Ingredientes
+		lineageTag: 37718ef5-9e5c-5af6-ad5b-ad968869a68b
+
+	/// Lo que ponía ese ingrediente en una Clásica.
+	measure 'En dic 25' = CALCULATE ( SUM ( Ingredientes[en_la_clasica] ), Ingredientes[mes] = DATE ( 2025, 12, 1 ) )
+		formatString: \$ #,0.00
+		displayFolder: Ingredientes
+		lineageTag: a6850fc3-d61b-5c2a-a849-6781949f42ec
+
+	measure 'En nov 26' = CALCULATE ( SUM ( Ingredientes[en_la_clasica] ), Ingredientes[mes] = DATE ( 2026, 11, 1 ) )
+		formatString: \$ #,0.00
+		displayFolder: Ingredientes
+		lineageTag: 72f3cc5b-d573-56ee-b205-45e98ea89c7a
+
+	/// Pesos de más en cada Clásica.
+	measure 'Sumó' = [En nov 26] - [En dic 25]
+		formatString: \$ #,0.00
+		displayFolder: Ingredientes
+		lineageTag: 24fbdba4-9e81-5414-a116-619cff30176d
+
+	/// Precio de la presentación (kilo, planta, frasco), noviembre de 2026 contra diciembre de 2025.
+	measure 'Subió' = IF ( HASONEVALUE ( Ingredientes[insumo] ), DIVIDE ( CALCULATE ( SUM ( Ingredientes[precio_presentacion] ), Ingredientes[mes] = DATE ( 2026, 11, 1 ) ), CALCULATE ( SUM ( Ingredientes[precio_presentacion] ), Ingredientes[mes] = DATE ( 2025, 12, 1 ) ) ) - 1 )
+		formatString: 0%
+		displayFolder: Ingredientes
+		lineageTag: 576ebb05-fe75-5422-add8-1c3ffca787de
+
+	measure 'Venta, jun a nov (o cero)' = COALESCE ( [Venta, jun a nov], 0 )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Tarjetas
+		lineageTag: b63f1998-d3e2-5417-a265-3a62cf6cc483
+
+	measure 'Queda, jun a nov (o cero)' = COALESCE ( [Queda, jun a nov], 0 )
+		formatString: \$ #,0;-\$ #,0;\$ 0
+		displayFolder: Tarjetas
+		lineageTag: 10234e3e-10d4-51eb-be85-1b5b1be4b88f
+
+	measure 'De cada $ 100 quedan, jun a nov (tarjeta)' = IF ( ISBLANK ( [De cada $ 100 quedan, jun a nov] ), "Sin ventas", FORMAT ( [De cada $ 100 quedan, jun a nov], "$ #,0.0;-$ #,0.0;$ #,0.0", "es-ES" ) )
+		displayFolder: Tarjetas
+		lineageTag: 9df4858e-0692-5b2e-b9a1-7c5969d7cbe8
+
+	measure 'Pedidos por app, jun a nov (tarjeta)' = IF ( ISBLANK ( [Pedidos por app, jun a nov] ), "Sin ventas", FORMAT ( [Pedidos por app, jun a nov], "0%", "es-ES" ) )
+		displayFolder: Tarjetas
+		lineageTag: 3dd6891e-5bb3-5954-8044-0963db75c70d
+
+	measure 'Frase del mes' =
+			VAR Cubre = MAX ( Meses[dia_que_cubre] )
+			VAR Hubo = FORMAT ( SUM ( Meses[pedidos] ), "#,0", "es-ES" )
+			VAR Falta = FORMAT ( MAX ( Meses[pedidos_para_empatar] ), "#,0", "es-ES" )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Meses[mes] ),
+			        IF ( ISBLANK ( Cubre ), "Con " & Hubo & " pedidos no llegó a cubrir los gastos fijos. Hacían falta " & Falta & ".", "Con " & Hubo & " pedidos, los gastos fijos quedaron cubiertos el día " & Cubre & ". Hacían falta " & Falta & "." ),
+			        "Elegí un mes."
+			    )
+		displayFolder: Formato
+		lineageTag: 835020cb-63d3-5303-89c7-70866ddf1670
+
+	column 'Columna'
+		dataType: int64
+		isHidden
+		lineageTag: 95593abc-c580-5335-8511-01a56a2015a5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW ( "x", 0 )
+

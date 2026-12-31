@@ -1,0 +1,54 @@
+table Dias
+	lineageTag: dc4ea7b5-60bf-583d-af03-cd6ff55c3fcc
+
+	column 'fecha'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 0009e340-def5-568e-959d-a52fc5138ddf
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dia'
+		dataType: int64
+		lineageTag: 0133224b-3310-5057-9c9d-137fd79ec19b
+		summarizeBy: none
+		sourceColumn: dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'acumulado'
+		dataType: double
+		isHidden
+		lineageTag: 821c2200-f695-5d7e-9f7a-ff1b820058da
+		summarizeBy: none
+		sourceColumn: acumulado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'gastos_fijos'
+		dataType: double
+		isHidden
+		lineageTag: 99ffb3b8-a412-5b89-ba19-c5ca4fb041fc
+		summarizeBy: none
+		sourceColumn: gastos_fijos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dias = m
+		mode: import
+		source =
+				let
+				    Origen = GoogleBigQuery.Database([BillingProject = Proyecto]),
+				    Base = Origen{[Name = Proyecto]}[Data],
+				    Esquema = Base{[Name = "hamburgueseria", Kind = "Schema"]}[Data],
+				    Tabla = Esquema{[Name = "dias", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"fecha", "dia", "acumulado", "gastos_fijos"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"fecha", type date}, {"dia", Int64.Type}, {"acumulado", type number}, {"gastos_fijos", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

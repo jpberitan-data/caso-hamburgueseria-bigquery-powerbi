@@ -1,0 +1,17 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-UY
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table Ventas
+ref table Productos
+ref table Dias
+ref table Meses
+ref table Ingredientes
+ref table Calendario
+ref table Pasan
+ref table Medidas
+

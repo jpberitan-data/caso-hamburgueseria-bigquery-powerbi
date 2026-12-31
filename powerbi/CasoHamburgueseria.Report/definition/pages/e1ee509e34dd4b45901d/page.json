@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "e1ee509e34dd4b45901d",
+  "displayName": "Los canales",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fondo-canales.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fondo-canales.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "438d2345c3a97952ce39",
+      "target": "69b35d8bf5b1a70d839e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "438d2345c3a97952ce39",
+      "target": "974aa24b8fbc8e53d6ce",
+      "type": "NoFilter"
+    },
+    {
+      "source": "438d2345c3a97952ce39",
+      "target": "204a4cc54cbb69ea7ce3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "438d2345c3a97952ce39",
+      "target": "fd82bce7030bea0c05fe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "438d2345c3a97952ce39",
+      "target": "fb924f916bf84da4deca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "438d2345c3a97952ce39",
+      "target": "82529da454b03601e6c4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "438d2345c3a97952ce39",
+      "target": "3eae86c2fb0e37eb5244",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3eae86c2fb0e37eb5244",
+      "target": "69b35d8bf5b1a70d839e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3eae86c2fb0e37eb5244",
+      "target": "974aa24b8fbc8e53d6ce",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3eae86c2fb0e37eb5244",
+      "target": "204a4cc54cbb69ea7ce3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3eae86c2fb0e37eb5244",
+      "target": "438d2345c3a97952ce39",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3eae86c2fb0e37eb5244",
+      "target": "fd82bce7030bea0c05fe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3eae86c2fb0e37eb5244",
+      "target": "fb924f916bf84da4deca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3eae86c2fb0e37eb5244",
+      "target": "82529da454b03601e6c4",
+      "type": "NoFilter"
+    }
+  ]
+}
